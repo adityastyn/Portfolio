@@ -1,8 +1,4 @@
-/* =========================================================
-   Aditya Satyanarayanan — profile-switching portfolio
-   Type: Space Grotesk (logo/headings/body) + JetBrains Mono (labels)
-   Accent is a live variable the active profile sets.
-   ========================================================= */
+
 
 :root{
   --font:'Space Grotesk',system-ui,sans-serif;
@@ -45,7 +41,6 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.02}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:3px}
 svg{display:block}
 
-/* ================= TOP BAR ================= */
 .topbar{
   position:sticky;top:0;z-index:40;height:var(--bar);
   display:flex;align-items:center;gap:22px;padding:0 var(--pad);
@@ -70,14 +65,12 @@ html[data-view="home"] .bar-logo{opacity:0;pointer-events:none}
 html[data-theme="light"] .toggle .i-sun{display:none}
 html[data-theme="light"] .toggle .i-moon{display:block}
 
-/* ================= VIEWS ================= */
 #stage{min-height:calc(100dvh - var(--bar))}
 .view{display:none}
 .view.active{display:block;animation:viewIn .5s var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .v-home.active{display:flex;flex-direction:column;min-height:calc(100dvh - var(--bar))}
 
-/* ================= HOME ================= */
 .switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:24px var(--pad) 0}
 .chip{
   font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;padding:6px 14px;border-radius:var(--radius);
@@ -125,7 +118,6 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .hp-line{grid-row:2;grid-column:2/3;color:var(--muted);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hp-cta{grid-row:1/3;grid-column:3;font-size:13px;font-weight:600;color:var(--accent);transition:var(--t-accent)}
 
-/* marquee — unchanged */
 .marquee{overflow:hidden;border-top:1px solid var(--line);white-space:nowrap;padding:0;cursor:pointer}
 .marquee-row{display:inline-flex;align-items:center;padding:14px 0;animation:marq 28s linear infinite;will-change:transform}
 .marquee-row span{font-size:clamp(1rem,2.4vw,1.5rem);font-weight:600;padding:0 22px;color:var(--muted)}
@@ -133,7 +125,6 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .marquee:hover .marquee-row{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
 
-/* ================= PAGE VIEWS ================= */
 .v-page{max-width:var(--maxw);margin:0 auto;padding:clamp(34px,6vw,64px) var(--pad) 90px;width:100%}
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
   padding-bottom:16px;margin-bottom:40px;border-bottom:1px solid var(--line)}
@@ -143,12 +134,13 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .block:last-child{margin-bottom:0}
 .bh{font-size:12.5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:20px;transition:var(--t-accent)}
 
-/* experience (two columns) */
 .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,56px);align-items:start}
 .exp-card{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
 .exp-main h3{font-size:1.2rem;margin-bottom:6px}
 .exp-main p{color:var(--muted);font-size:14.5px}
+.exp-list{margin:12px 0 0 18px;color:var(--muted);font-size:14px}
+.exp-list li{margin-bottom:6px}
 .exp-org{font-family:var(--mono);font-size:13px;color:var(--accent)!important;transition:var(--t-accent)}
 .exp-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .exp-when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
@@ -158,14 +150,7 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .ach:hover{border-color:var(--accent)}
 .ach-n{font-size:2rem;font-weight:700;color:var(--accent);line-height:1;flex:none;transition:var(--t-accent)}
 .ach-l{color:var(--muted);font-size:14px}
-.posts{display:grid;gap:12px}
-.post{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;cursor:pointer;transition:.25s var(--ease);text-align:left}
-.post:hover{border-color:var(--accent);transform:translateX(3px)}
-.post-k{font-family:var(--mono);font-size:10.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;transition:var(--t-accent)}
-.post-t{font-weight:600;font-size:15.5px;margin:8px 0 6px;line-height:1.25}
-.post-x{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* projects */
 .ghost-btn{font-size:14px;font-weight:600;padding:11px 20px;border:1.5px solid var(--line-2);border-radius:var(--radius);color:var(--fg);transition:.22s var(--ease)}
 .ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
 .proj-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,52px);align-items:start}
@@ -189,7 +174,6 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .pv-actions svg{width:16px;height:16px}
 .ptag{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:var(--radius-sm)}
 
-/* skills (two columns) */
 .skills-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,5vw,60px);align-items:start;margin-bottom:52px}
 .skills-about p{font-size:1.12rem;color:var(--fg);margin-bottom:16px}
 .skills-about p:last-child{color:var(--muted)}
@@ -203,9 +187,7 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .cert-n{font-weight:600;font-size:15px}
 .cert-o{font-family:var(--mono);font-size:12px;color:var(--muted)}
 
-/* contact (two columns) */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,56px);align-items:start}
-.contact-lead{font-size:clamp(1.3rem,2.8vw,2rem);font-weight:600;max-width:22ch;margin-bottom:34px}
 .contact-rows{display:grid;gap:0}
 .crow{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);transition:.2s var(--ease)}
 .crow:first-child{border-top:1px solid var(--line)}
@@ -223,10 +205,6 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .solid-btn{font-family:var(--font);font-weight:700;font-size:15px;padding:14px 26px;border:0;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:.2s var(--ease)}
 .solid-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
 
-.edit-note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
-.edit-note::before{content:"// "}
-
-/* ================= MODAL ================= */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex;animation:viewIn .25s var(--ease)}
 .modal-back{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
@@ -250,7 +228,6 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 .m-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .modal-actions svg{width:16px;height:16px}
 
-/* ================= RESPONSIVE ================= */
 @media(max-width:900px){
   .proj-layout{grid-template-columns:1fr;gap:28px}
   .proj-preview{position:static}
@@ -274,7 +251,6 @@ html[data-theme="light"] .toggle .i-moon{display:block}
 }
 @media(max-width:420px){ .bar-logo .bl-styn{display:none} }
 
-/* ================= REDUCED MOTION ================= */
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.01ms!important}
   .hero-logo,.hl-ico{transition:none}
