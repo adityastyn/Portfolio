@@ -23,27 +23,27 @@
     common: { accent:'#0798F2', icon:'code', roleName:'Engineer, full spectrum',
       about:'Computer-science engineer building across full-stack, ML, AI and the cloud — and shipping it to production.',
       skills:['Python','PyTorch','React','Docker','Kubernetes','AWS','Terraform','Kotlin','LLMs','Differential Privacy','Node.js','SQL'],
-      project:{ name:'Privacy Budget Visualizer', line:'Auditing how much private information ML systems leak.' },
+      project:{ name:'Privacy Budget Visualizer', line:'Auditing how much private information ML systems leak.', repo:'Privacy-Budget-Visualizer' },
       resume:'resume.pdf', resumeLabel:'Resume' },
     fullstack: { accent:'#00BFB9', icon:'window', roleName:'Full-Stack Developer',
       about:'I build the whole product — database, API, and the interface people actually click.',
       skills:['React','Node.js','JavaScript','REST APIs','Kotlin','Android','HTML','CSS','MongoDB','SQL','Git'],
-      project:{ name:'ShopEase', line:'A cloud-hosted store that redeploys itself on every push.' },
+      project:{ name:'ShopEase', line:'A cloud-hosted store that redeploys itself on every push.', repo:'ShopEase' },
       resume:'resume-fullstack.pdf', resumeLabel:'Resume · Full-Stack' },
     ml: { accent:'#7C5CFF', icon:'network', roleName:'Machine Learning Engineer',
       about:'I train models and keep them honest — lately, measuring how much private data they give away.',
       skills:['PyTorch','scikit-learn','NumPy','Pandas','Differential Privacy','Python','Jupyter','Model Evaluation'],
-      project:{ name:'Privacy Budget Visualizer', line:'Tracking cumulative privacy loss across composed ML systems.' },
+      project:{ name:'Privacy Budget Visualizer', line:'Tracking cumulative privacy loss across composed ML systems.', repo:'Privacy-Budget-Visualizer' },
       resume:'resume-ml.pdf', resumeLabel:'Resume · ML' },
     ai: { accent:'#FF4D9D', icon:'spark', roleName:'AI Engineer',
       about:'I turn models into products — retrieval, agents, and the glue that makes AI genuinely useful.',
       skills:['LLMs','RAG','Prompt Engineering','Vector DBs','Python','Agents','APIs','PyTorch'],
-      project:{ name:'Prep-Mate AI', line:'An AI companion that structures interview and exam prep.' },
+      project:{ name:'Prep-Mate AI', line:'An AI companion that structures interview and exam prep.', repo:'Prep-Mate-AI' },
       resume:'resume-ai.pdf', resumeLabel:'Resume · AI' },
     cloud: { accent:'#FF9F1C', icon:'cloud', roleName:'Cloud Engineer',
       about:'I get software running reliably — containers, pipelines, and infrastructure as code.',
       skills:['Docker','Kubernetes','Jenkins','AWS','Terraform','CI/CD','Nginx','Linux','Bash'],
-      project:{ name:'DevOps on Kubernetes', line:'CI/CD and blue-green deploys for a healthcare workload.' },
+      project:{ name:'DevOps on Kubernetes', line:'CI/CD and blue-green deploys for a healthcare workload.', repo:'devops-k8s-projects' },
       resume:'resume-cloud.pdf', resumeLabel:'Resume · Cloud' }
   };
 
@@ -61,6 +61,7 @@
 
   /* ---------- PROFILE SWITCH ---------- */
   const heroIco = $('#heroIco'), barIco = $('#barIco');
+  let cur = 'common';
   const chips = $$('.chip');
   const marqueeRow = $('#marqueeRow');
   const renderMarquee = (skills) => {
@@ -83,7 +84,7 @@
     $('#hpName').textContent = p.project.name;
     $('#hpLine').textContent = p.project.line;
     $('#resumeBtn').setAttribute('href', p.resume);
-    $('#resumeLabel').textContent = p.resumeLabel;
+    cur = key;
     localStorage.setItem('profile', key);
     readColors();
   };
@@ -233,7 +234,7 @@
   function frame() {
     if (document.hidden) { raf = requestAnimationFrame(frame); return; }
     t += 0.0016;
-    cx.fillStyle = `rgba(${bgRGB[0]},${bgRGB[1]},${bgRGB[2]},0.09)`;
+    cx.fillStyle = `rgba(${bgRGB[0]},${bgRGB[1]},${bgRGB[2]},0.11)`;
     cx.fillRect(0, 0, W, H);
     cx.lineWidth = 1.1 * DPR;
     cx.strokeStyle = `rgba(${accentRGB[0]},${accentRGB[1]},${accentRGB[2]},0.5)`;
@@ -257,6 +258,12 @@
   renderProjects(); renderPosts(); renderSkills();
   setProfile(localStorage.getItem('profile') || 'common');
   setView(routeHash());
+  $('#heroProject').addEventListener('click', () => {
+    const repo = (PROFILES[cur] || PROFILES.common).project.repo;
+    const p = PROJECTS.find(x => x.repo === repo);
+    if (p) openModal({ kick:'project', letter:p.letter, title:p.name, text:p.text, tags:p.tags,
+      actions:[{ label:'Open in GitHub', href:'https://github.com/' + USER + '/' + p.repo, icon:ghIcon, primary:true }] });
+  });
   resize(); readColors();
   if (!reduce) frame();
 })();
