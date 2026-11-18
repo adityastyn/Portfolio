@@ -1,162 +1,204 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-profile="common" data-view="home">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aditya Satyanarayanan</title>
-<meta name="description" content="Aditya Satyanarayanan — software engineer. Machine learning, in production. Models, containers, and the pipelines that ship them." />
+<meta name="description" content="Aditya Satyanarayanan — engineer across full-stack, machine learning, AI and cloud." />
 <meta name="theme-color" content="#0d0d0d" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0d'/%3E%3Cg fill='none' stroke='%230392fa' stroke-width='9' stroke-linecap='square'%3E%3Cpath d='M41 33 26 50 41 67'/%3E%3Cpath d='M59 33 74 50 59 67'/%3E%3Cpath d='M55 29 45 71'/%3E%3C/g%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0d'/%3E%3Cg fill='none' stroke='%230798f2' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 32 24 50 42 68'/%3E%3Cpath d='M58 32 76 50 58 68'/%3E%3Cpath d='M55 27 45 73'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<header class="bar">
-  <a class="mark" href="#/home" aria-label="Aditya — home">
-    <img class="mark-img mark-dark" src="logo-dark.png" alt="aditya styn" />
-    <img class="mark-img mark-light" src="logo-light.png" alt="aditya styn" />
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <a class="bar-logo" href="#/home" aria-label="Home">
+    <span class="bl-word">aditya</span>
+    <span class="bl-ico" id="barIco"></span>
+    <span class="bl-word">styn</span>
   </a>
-  <nav class="nav" id="nav" aria-label="Sections">
-    <a class="nav-i" href="#/work" data-route="work">work</a>
-    <a class="nav-i" href="#/about" data-route="about">about</a>
-    <a class="nav-i" href="#/experience" data-route="experience">experience</a>
-    <a class="nav-i" href="#/education" data-route="education">education</a>
-    <a class="nav-i" href="#/contact" data-route="contact">contact</a>
+  <nav class="tabs" id="tabs" aria-label="Primary">
+    <a href="#/home" data-view="home">Home</a>
+    <a href="#/experience" data-view="experience">Experience</a>
+    <a href="#/projects" data-view="projects">Projects</a>
+    <a href="#/skills" data-view="skills">Skills</a>
+    <a href="#/contact" data-view="contact">Contact</a>
   </nav>
-  <div class="bar-end">
-    <a class="resume-btn" href="resume.pdf" download data-edit="resume">resume</a>
-    <button class="toggle" id="toggle" aria-label="Switch theme"><span id="toggleLabel">light</span></button>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  <div class="bar-right">
+    <a class="ib" href="https://github.com/adityastyn" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.4 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.700000000000003-.3-4.6-1.4-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-1.9 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2Z"/></svg>
+    </a>
+    <a class="ib" href="#" data-edit="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1ZM7.1 20.4H3.5V9h3.6v11.4Z"/></svg>
+    </a>
+    <button class="ib toggle" id="toggle" aria-label="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2 12h2M20 12h2M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="stage">
 
-  <!-- HOME -->
-  <section class="view" data-route="home">
-    <div class="home">
-      <p class="home-meta">Aditya Satyanarayanan / software engineer / open to 2027 internships</p>
-      <h1 class="home-h">Machine learning,<br>in production.</h1>
-      <p class="home-sub">I train models, wrap them in services, containerise them, and build the pipelines that keep them running. Lately: privacy-preserving ML and the cloud infrastructure around it.</p>
-      <div class="home-cta">
-        <a class="blk" href="#/work">See the work</a>
-        <a class="blk ghost" href="resume.pdf" download data-edit="resume">Resume</a>
+  <!-- ===== HOME ===== -->
+  <section class="view v-home" data-view="home">
+    <div class="hero">
+      <div class="hero-logo" id="heroLogo">
+        <span class="hl-word hl-top">aditya</span>
+        <span class="hl-ico" id="heroIco"></span>
+        <span class="hl-word hl-bot">styn</span>
       </div>
-    </div>
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-row" id="tickerRow">
-        <span>Python</span><b></b><span>PyTorch</span><b></b><span>Kubernetes</span><b></b><span>Docker</span><b></b><span>Terraform</span><b></b><span>Jenkins</span><b></b><span>AWS</span><b></b><span>Differential Privacy</span><b></b><span>Kotlin</span><b></b>
-      </div>
-    </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section class="view" data-route="about">
-    <header class="vhead"><h2>About</h2></header>
-    <div class="about">
-      <div class="about-copy">
-        <p>I like taking something apart to see how it works, then putting it back together a little better. For me that lands on two things: machine learning — right now, how much private information a model quietly leaks — and the engineering of getting software to run once it leaves my laptop.</p>
-        <p>I'm happy across the whole path: the model, the API around it, the container it ships in, and the pipeline that deploys it. When something in daily life annoys me enough, it tends to become an Android app or a small tool pointed straight at the problem.</p>
+      <div class="switch" id="switch" role="tablist" aria-label="Choose a focus">
+        <button class="chip" data-profile="common" role="tab">Everything</button>
+        <button class="chip" data-profile="fullstack" role="tab">Full-Stack</button>
+        <button class="chip" data-profile="ml" role="tab">ML</button>
+        <button class="chip" data-profile="ai" role="tab">AI</button>
+        <button class="chip" data-profile="cloud" role="tab">Cloud</button>
       </div>
-      <div class="matrix">
-        <div class="mrow"><span class="mk">languages</span><span class="mv">Python, JavaScript, Kotlin, C/C++, SQL</span></div>
-        <div class="mrow"><span class="mk">ml / data</span><span class="mv">PyTorch, scikit-learn, NumPy, Pandas, differential privacy</span></div>
-        <div class="mrow"><span class="mk">infra</span><span class="mv">Docker, Kubernetes, Jenkins, AWS, Terraform, CI/CD</span></div>
-        <div class="mrow"><span class="mk">web / mobile</span><span class="mv">React, Node, REST, Android</span></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- WORK -->
-  <section class="view" data-route="work">
-    <header class="vhead"><h2>Work</h2><span class="vtag" id="workTag">live from github</span></header>
-    <div class="index" id="workIndex">
-      <a class="row" href="https://github.com/adityastyn/Privacy-Budget-Visualizer" target="_blank" rel="noopener">
-        <span class="row-name">Privacy Budget Visualizer</span>
-        <span class="row-meta">differential privacy</span>
-        <span class="row-stack">Python</span>
-      </a>
-      <a class="row" href="https://github.com/adityastyn/devops-k8s-projects" target="_blank" rel="noopener">
-        <span class="row-name">DevOps on Kubernetes</span>
-        <span class="row-meta">CI/CD, blue-green</span>
-        <span class="row-stack">K8s / Jenkins</span>
-      </a>
-      <a class="row" href="https://github.com/adityastyn/ShopEase" target="_blank" rel="noopener">
-        <span class="row-name">ShopEase</span>
-        <span class="row-meta">self-deploying store</span>
-        <span class="row-stack">AWS / Docker</span>
+      <p class="hero-about" id="heroAbout"></p>
+
+      <div class="hero-actions">
+        <a class="resume" id="resumeBtn" href="resume.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+          <span id="resumeLabel">Resume</span>
+        </a>
+        <span class="role-name" id="roleName"></span>
+      </div>
+
+      <a class="hero-project" id="heroProject" href="#/projects">
+        <span class="hp-k">featured</span>
+        <span class="hp-name" id="hpName"></span>
+        <span class="hp-line" id="hpLine"></span>
+        <span class="hp-cta">All projects</span>
       </a>
     </div>
-    <a class="all-link" href="https://github.com/adityastyn" target="_blank" rel="noopener">Everything on GitHub</a>
+
+    <div class="marquee" id="marquee" aria-hidden="true"><div class="marquee-row" id="marqueeRow"></div></div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="view" data-route="experience">
-    <header class="vhead"><h2>Experience</h2></header>
-    <div class="log" id="log">
-      <div class="log-row">
-        <span class="log-year">2025</span>
-        <div class="log-body">
-          <h3 class="log-role">Role title, Company</h3>
-          <p>One or two lines on what you owned and what shipped — a number or concrete outcome lands best. Swap for your real internship.</p>
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="view v-page" data-view="experience">
+    <header class="phead"><h1>Experience</h1><p class="psub">The path so far — and a few things I'm proud of.</p></header>
+
+    <div class="block">
+      <h2 class="bh">Education</h2>
+      <div class="exp-card">
+        <div class="exp-main">
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p class="exp-org" data-edit="school">Your University — add the name here</p>
         </div>
-        <span class="log-stack">Python, Docker</span>
+        <div class="exp-side"><span class="exp-when">2023 — 2027</span><span class="exp-badge">CGPA 9.35</span></div>
       </div>
-      <div class="log-row">
-        <span class="log-year">2024</span>
-        <div class="log-body">
-          <h3 class="log-role">Role title, Company</h3>
-          <p>A second internship, or a research / open-source stint worth showing. Keep it to a couple of lines.</p>
-        </div>
-        <span class="log-stack">ML, CI/CD</span>
+    </div>
+
+    <div class="block">
+      <h2 class="bh">Work &amp; Internships</h2>
+      <div class="exp-card">
+        <div class="exp-main"><h3>Role title, Company</h3><p>One or two lines on what you owned and shipped — a metric lands best. Swap for your real internship.</p></div>
+        <div class="exp-side"><span class="exp-when">2025</span></div>
       </div>
-      <p class="edit-note">Replace these two with your real internships — same shape, your words.</p>
+      <div class="exp-card">
+        <div class="exp-main"><h3>Role title, Company</h3><p>A second internship, or a research / open-source stint worth showing.</p></div>
+        <div class="exp-side"><span class="exp-when">2024</span></div>
+      </div>
+      <p class="edit-note">Replace these two with your real internships.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="bh">Achievements</h2>
+      <div class="ach-grid">
+        <div class="ach"><span class="ach-n">9.35</span><span class="ach-l">CGPA — top of the cohort</span></div>
+        <div class="ach" data-edit="achievement"><span class="ach-n">+</span><span class="ach-l">Add a hackathon, award or scholarship</span></div>
+        <div class="ach" data-edit="achievement"><span class="ach-n">+</span><span class="ach-l">Add a certification milestone</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="bh">From LinkedIn</h2>
+      <div class="posts" id="posts"></div>
+      <p class="edit-note">Placeholder posts — I'll wire these to your real LinkedIn links.</p>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section class="view" data-route="education">
-    <header class="vhead"><h2>Education</h2></header>
-    <div class="edu">
-      <div class="edu-main">
-        <h3 class="edu-deg">B.Tech, Computer Science &amp; Engineering</h3>
-        <p class="edu-school" data-edit="school">Your University — add the name here</p>
-        <p class="edu-when">2023 &rarr; 2027</p>
+  <!-- ===== PROJECTS ===== -->
+  <section class="view v-page" data-view="projects">
+    <header class="phead">
+      <div><h1>Projects</h1><p class="psub">Things I've designed, built and shipped.</p></div>
+      <a class="ghost-btn" href="https://github.com/adityastyn" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <div class="proj-grid" id="projGrid"></div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="view v-page" data-view="skills">
+    <header class="phead"><h1>Skills</h1></header>
+    <div class="block">
+      <h2 class="bh">About me</h2>
+      <div class="about-wrap">
+        <p>I like taking something apart to see how it works, then putting it back together a little better. That lands me across four places at once — building full products, training machine-learning models, wiring AI into them, and running all of it in the cloud.</p>
+        <p>Most useful when a problem crosses those lines: a model that needs an API and a pipeline, or an app that needs a bit of intelligence behind it. When something in daily life annoys me enough, it tends to become a small tool pointed straight at it.</p>
       </div>
-      <div class="edu-side">
-        <div class="edu-cgpa"><span class="cgpa-n">9.35</span><span class="cgpa-k">CGPA / 10</span></div>
-        <div class="edu-course">
-          <span class="mk">coursework</span>
-          <span class="mv">Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks, Machine Learning, DAA</span>
-        </div>
+    </div>
+    <div class="block">
+      <h2 class="bh">Toolkit</h2>
+      <div class="sk-cols" id="skCols"></div>
+    </div>
+    <div class="block">
+      <h2 class="bh">Certifications</h2>
+      <div class="cert-list" id="certList">
+        <div class="cert" data-edit="cert"><span class="cert-n">Add a certification</span><span class="cert-o">Issuer · year</span></div>
+        <div class="cert" data-edit="cert"><span class="cert-n">Add a certification</span><span class="cert-o">Issuer · year</span></div>
       </div>
+      <p class="edit-note">Send me your real certifications (AWS, CKA, course certs…) and I'll drop them in.</p>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="view" data-route="contact">
-    <header class="vhead"><h2>Contact</h2></header>
-    <div class="contact">
-      <a class="big-mail" href="mailto:adityasatyanarayanan@gmail.com">adityasatyanarayanan@gmail.com</a>
-      <p class="contact-sub">Internships, collaborations, or a good problem to talk through — my inbox is open.</p>
-      <div class="contact-links">
-        <a href="https://github.com/adityastyn" target="_blank" rel="noopener">github</a>
-        <a href="#" data-edit="linkedin" target="_blank" rel="noopener">linkedin</a>
-        <a href="mailto:adityasatyanarayanan@gmail.com">email</a>
-      </div>
+  <!-- ===== CONTACT ===== -->
+  <section class="view v-page" data-view="contact">
+    <header class="phead"><h1>Contact</h1></header>
+    <p class="contact-lead">Internships, collaborations, or a good problem to talk through — my inbox is open.</p>
+    <div class="contact-rows">
+      <a class="crow" href="mailto:adityasatyanarayanan@gmail.com"><span class="crow-k">email</span><span class="crow-v">adityasatyanarayanan@gmail.com</span></a>
+      <a class="crow" href="#" data-edit="linkedin" target="_blank" rel="noopener"><span class="crow-k">linkedin</span><span class="crow-v">add your profile link</span></a>
+      <a class="crow" href="https://github.com/adityastyn" target="_blank" rel="noopener"><span class="crow-k">github</span><span class="crow-v">github.com/adityastyn</span></a>
     </div>
+    <form class="cform" id="cform" novalidate>
+      <div class="f2">
+        <div class="fld"><label for="cn">Name</label><input id="cn" name="name" type="text" required /></div>
+        <div class="fld"><label for="ce">Email</label><input id="ce" name="email" type="email" required /></div>
+      </div>
+      <div class="fld"><label for="cm">Message</label><textarea id="cm" name="message" rows="4" required></textarea></div>
+      <button class="solid-btn" type="submit">Send message</button>
+    </form>
   </section>
 
 </main>
 
-<footer class="foot">
-  <span>Aditya Satyanarayanan</span>
-  <span class="foot-mid">built from scratch, 2026</span>
-  <a href="https://github.com/adityastyn" target="_blank" rel="noopener">github.com/adityastyn</a>
-</footer>
+<!-- ===== MODAL ===== -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-x" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-media" id="mMedia"></div>
+    <div class="modal-body">
+      <span class="modal-k" id="mKick"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mText"></p>
+      <div class="modal-tags" id="mTags"></div>
+      <div class="modal-actions" id="mActions"></div>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
