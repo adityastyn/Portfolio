@@ -58,7 +58,7 @@
     <div class="hero">
       <div class="hero-logo" id="heroLogo">
         <span class="hl-word hl-top">aditya</span>
-        <span class="hl-ico" id="heroIco"></span>
+        <span class="hl-ico" id="heroIco" role="button" tabindex="0" aria-label="Switch profile"></span>
         <span class="hl-word hl-bot">styn</span>
       </div>
 
@@ -85,59 +85,35 @@
 
   
   <section class="view v-page" data-view="experience">
-    <header class="phead"><div><h1>Experience</h1><p class="psub">Where I've studied, interned and what I've achieved along the way.</p></div></header>
+    <header class="phead">
+      <div><h1>Experience</h1><p class="psub">Where I've studied, interned and what I've achieved along the way.</p></div>
+      <a class="ghost-btn" href="https://linkedin.com/in/aditya-satyanarayanan" target="_blank" rel="noopener">View LinkedIn profile</a>
+    </header>
     <div class="exp-grid">
+      <div class="exp-col">
+        <div class="block">
+          <h2 class="bh">Work Experience</h2>
+          <div id="expList"></div>
+        </div>
+      </div>
       <div class="exp-col">
         <div class="block">
           <h2 class="bh">Education</h2>
           <div class="exp-card">
             <div class="exp-main">
-              <h3>B.Tech, Computer Science &amp; Engineering</h3>
+              <h3>B.Tech, Computer Science and Engineering</h3>
               <p class="exp-org">SRM Institute of Science and Technology (Kattankulathur), Chennai</p>
             </div>
             <div class="exp-side"><span class="exp-when">2023 - 2027</span><span class="exp-badge">CGPA 9.35</span></div>
           </div>
         </div>
         <div class="block">
-          <h2 class="bh">Work Experience</h2>
-          <div class="exp-card">
-            <div class="exp-main">
-              <h3>WSAI Intern</h3>
-              <p class="exp-org">IIT Madras, Wadhwani School of Data Science and AI, Centre for Responsible AI</p>
-              <ul class="exp-list">
-                <li>Built a cross-system Differential Privacy auditor across 3 institutional pipelines to support responsible and compliant use of AI, identifying 8 composition violations in a stress-test cohort.</li>
-                <li>Benchmarked diffprivlib, OpenDP, and PyDP implementations, surfacing a 7x utility-error divergence and resolving core correctness issues.</li>
-                <li>Delivered a Streamlit dashboard that turns audit data into actionable insights, showing single-system tracking misses 60% of cross-departmental breaches.</li>
-              </ul>
-            </div>
-            <div class="exp-side"><span class="exp-when">Jun 2026 - Jul 2026</span></div>
-          </div>
-          <div class="exp-card">
-            <div class="exp-main">
-              <h3>Deep Learning Intern</h3>
-              <p class="exp-org">NIT Delhi, DAVISE Lab</p>
-              <ul class="exp-list">
-                <li>Developed deep-learning regression models on EV telemetry from 2,700+ charging stations, reaching 94.5% R2 on discharge-time forecasting.</li>
-                <li>Integrated external RESTful APIs and proprietary traffic data through a custom routing layer to serve real-time predictive insights.</li>
-                <li>Built an automated geospatial clustering pipeline to optimize charging station allocation in high-demand urban zones.</li>
-              </ul>
-            </div>
-            <div class="exp-side"><span class="exp-when">Jul 2025 - Aug 2025</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="exp-col">
-        <div class="block">
           <h2 class="bh">Achievements</h2>
           <div class="ach-stack">
-            <div class="ach"><span class="ach-n">9.35</span><span class="ach-l">CGPA</span></div>
-            <div class="ach"><span class="ach-n">1st</span><span class="ach-l">Place at the Schneider HMI Hackathon. Now developing the winning project in collaboration with Schneider Electric.</span></div>
-            <div class="ach"><span class="ach-n">Paper</span><span class="ach-l">Co-authored and presented a research paper on Sattvam at AITA'26, accepted for publication by Springer.</span></div>
+            <div class="ach"><span class="ach-n">9.35</span><span class="ach-l"><b>CGPA</b> across the B.Tech programme.</span></div>
+            <div class="ach"><span class="ach-n">1st</span><span class="ach-l">Place at the <b>Schneider HMI Hackathon</b>. Now developing the winning project in collaboration with <b>Schneider Electric</b>.</span></div>
+            <div class="ach"><span class="ach-n">Paper</span><span class="ach-l">Co-authored and presented a <b>research paper on Sattvam</b> at <b>AITA’26</b>, accepted for publication by <b>Springer</b>.</span></div>
           </div>
-        </div>
-        <div class="block">
-          <h2 class="bh">LinkedIn</h2>
-          <a class="ach" href="https://linkedin.com/in/aditya-satyanarayanan" target="_blank" rel="noopener"><span class="ach-n">in</span><span class="ach-l">linkedin.com/in/aditya-satyanarayanan</span></a>
         </div>
       </div>
     </div>
@@ -161,19 +137,18 @@
     <div class="skills-grid">
       <div class="skills-about">
         <h2 class="bh">About me</h2>
-        <p>I like taking something apart to see how it works, then putting it back together a little better. That lands me across four places at once: building full products, training machine-learning models, wiring AI into them, and running all of it in the cloud.</p>
-        <p>Most useful when a problem crosses those lines: a model that needs an API and a pipeline, or an app that needs a bit of intelligence behind it. When something in daily life annoys me enough, it tends to become a small tool pointed straight at it.</p>
+        <p id="aboutMe"></p>
+        <div class="block">
+          <h2 class="bh">Certifications</h2>
+          <div class="cert-list" id="certList">
+            <div class="cert"><span class="cert-n">Backend Developer, ABAP Cloud (Beta Version)</span><span class="cert-o">SAP</span></div>
+            <div class="cert"><span class="cert-n">Programming with Java (Elite Certificate)</span><span class="cert-o">NPTEL</span></div>
+          </div>
+        </div>
       </div>
       <div class="skills-toolkit">
         <h2 class="bh">Toolkit</h2>
         <div class="sk-cols" id="skCols"></div>
-      </div>
-    </div>
-    <div class="block">
-      <h2 class="bh">Certifications</h2>
-      <div class="cert-list" id="certList">
-        <div class="cert"><span class="cert-n">Backend Developer, ABAP Cloud (Beta Version)</span><span class="cert-o">SAP</span></div>
-        <div class="cert"><span class="cert-n">Programming with Java (Elite Certificate)</span><span class="cert-o">NPTEL</span></div>
       </div>
     </div>
   </section>
@@ -184,25 +159,35 @@
     <div class="contact-grid">
       <div class="contact-left">
         <div class="contact-rows">
-          <a class="crow" href="mailto:adityasatyanarayanan@gmail.com">
-            <span class="crow-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
-            <span class="crow-tx"><span class="crow-k">email</span><span class="crow-v">adityasatyanarayanan@gmail.com</span></span>
-          </a>
-          <a class="crow" href="https://linkedin.com/in/aditya-satyanarayanan" target="_blank" rel="noopener">
-            <span class="crow-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1ZM7.1 20.4H3.5V9h3.6v11.4Z"/></svg></span>
-            <span class="crow-tx"><span class="crow-k">linkedin</span><span class="crow-v">linkedin.com/in/aditya-satyanarayanan</span></span>
-          </a>
-          <a class="crow" href="https://github.com/adityastyn" target="_blank" rel="noopener">
-            <span class="crow-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.4 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.7-.3-4.6-1.4-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-1.9 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2Z"/></svg></span>
-            <span class="crow-tx"><span class="crow-k">github</span><span class="crow-v">github.com/adityastyn</span></span>
-          </a>
+          <div class="crow">
+            <button class="crow-main" type="button" data-copy="adityasatyanarayanan@gmail.com">
+              <span class="crow-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+              <span class="crow-tx"><span class="crow-k">email</span><span class="crow-v">adityasatyanarayanan@gmail.com</span></span>
+            </button>
+            <button class="copy" type="button" data-copy="adityasatyanarayanan@gmail.com" aria-label="Copy email address"><span class="copy-tip">Copied</span><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
+          <div class="crow">
+            <a class="crow-main" href="https://linkedin.com/in/aditya-satyanarayanan" target="_blank" rel="noopener">
+              <span class="crow-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1ZM7.1 20.4H3.5V9h3.6v11.4Z"/></svg></span>
+              <span class="crow-tx"><span class="crow-k">linkedin</span><span class="crow-v">linkedin.com/in/aditya-satyanarayanan</span></span>
+            </a>
+            <button class="copy" type="button" data-copy="https://linkedin.com/in/aditya-satyanarayanan" aria-label="Copy LinkedIn link"><span class="copy-tip">Copied</span><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
+          <div class="crow">
+            <a class="crow-main" href="https://github.com/adityastyn" target="_blank" rel="noopener">
+              <span class="crow-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.4 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.7-.3-4.6-1.4-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-1.9 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2Z"/></svg></span>
+              <span class="crow-tx"><span class="crow-k">github</span><span class="crow-v">github.com/adityastyn</span></span>
+            </a>
+            <button class="copy" type="button" data-copy="https://github.com/adityastyn" aria-label="Copy GitHub link"><span class="copy-tip">Copied</span><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
         </div>
       </div>
       <form class="cform" id="cform" novalidate>
-        <div class="fld"><label for="cn">Name</label><input id="cn" name="name" type="text" required /></div>
-        <div class="fld"><label for="ce">Email</label><input id="ce" name="email" type="email" required /></div>
+        <div class="fld"><label for="cn">Name</label><input id="cn" name="name" type="text" autocomplete="name" required /></div>
+        <div class="fld"><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email" required /></div>
         <div class="fld"><label for="cm">Message</label><textarea id="cm" name="message" rows="5" required></textarea></div>
-        <button class="solid-btn" type="submit">Send message</button>
+        <button class="solid-btn" id="sendBtn" type="submit">Send message</button>
+        <p class="fstatus" id="fstatus" role="status"></p>
       </form>
     </div>
   </section>
@@ -219,7 +204,7 @@
     <div class="modal-body">
       <span class="modal-k" id="mKick"></span>
       <h3 id="mTitle"></h3>
-      <p id="mText"></p>
+      <div id="mText"></div>
       <div class="modal-tags" id="mTags"></div>
       <div class="modal-actions" id="mActions"></div>
     </div>

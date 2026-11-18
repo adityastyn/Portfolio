@@ -19,27 +19,32 @@
   
   const PROFILES = {
     common: { accent:'#0798F2', icon:'code', roleName:'Engineer, full spectrum',
-      about:'Computer-science engineer building across full-stack, ML, AI and the cloud, and shipping it to production.',
+      about:'Computer-science engineer building across <b>full-stack</b>, <b>ML</b>, <b>AI</b> and the <b>cloud</b>, and shipping it to <b>production</b>.',
+      me:'Final-year <b>B.Tech Computer Science</b> student at <b>SRM Institute of Science and Technology</b> who builds <b>AI/ML solutions end to end</b>: LLM-integrated pipelines, deep-learning models, REST APIs and dashboards. Interned at <b>IIT Madras</b> (Responsible AI) and <b>NIT Delhi</b>, and won <b>1st place</b> at the Schneider HMI Hackathon.',
       skills:['Python','PyTorch','React','Docker','Kubernetes','AWS','Terraform','Kotlin','LLMs','Differential Privacy','Node.js','SQL'],
       project:{ name:'Privacy Budget Visualizer', line:'Auditing how much private information ML systems leak.', repo:'Privacy-Budget-Visualizer' },
       resume:'resume.pdf' },
     fullstack: { accent:'#00BFB9', icon:'window', roleName:'Full-Stack Developer',
-      about:'I build the whole product: database, API, and the interface people actually click.',
+      about:'I build the whole <b>product</b>: <b>database</b>, <b>API</b>, and the <b>interface</b> people actually click.',
+      me:'I like owning a product from the <b>database</b> to the screen. <b>Rakt-Shak</b>, a Java and MySQL blood bank system, took <b>1st place</b> at an advanced programming showcase, and <b>Sattvam</b> pairs a <b>FastAPI</b> backend on <b>MongoDB</b> with a native <b>Android</b> app built in Jetpack Compose.',
       skills:['React','Node.js','JavaScript','REST APIs','Kotlin','Android','HTML','CSS','MongoDB','SQL','Git'],
       project:{ name:'ShopEase', line:'A cloud-hosted store that redeploys itself on every push.', repo:'ShopEase' },
       resume:'resume-fullstack.pdf' },
     ml: { accent:'#7C5CFF', icon:'network', roleName:'Machine Learning Engineer',
-      about:'I train models and keep them honest, lately by measuring how much private data they give away.',
+      about:'I train <b>models</b> and keep them honest, lately by measuring how much <b>private data</b> they give away.',
+      me:'At <b>NIT Delhi</b> I trained deep-learning regression models on telemetry from <b>2,700+ EV charging stations</b> and reached <b>94.5% R2</b>. At <b>IIT Madras</b> I benchmarked <b>differential privacy</b> libraries and surfaced a <b>7x</b> utility-error divergence.',
       skills:['PyTorch','scikit-learn','NumPy','Pandas','Differential Privacy','Python','Jupyter','Model Evaluation'],
       project:{ name:'Privacy Budget Visualizer', line:'Tracking cumulative privacy loss across composed ML systems.', repo:'Privacy-Budget-Visualizer' },
       resume:'resume-ml.pdf' },
     ai: { accent:'#FF4D9D', icon:'spark', roleName:'AI Engineer',
-      about:'I turn models into products: retrieval, agents, and the glue that makes AI genuinely useful.',
+      about:'I turn <b>models</b> into products: <b>retrieval</b>, <b>agents</b>, and the glue that makes AI genuinely useful.',
+      me:'I build <b>LLM-integrated</b> pipelines. <b>Sattvam</b> verifies <b>YOLOv8</b> detections with a <b>Llama-4-Scout</b> model to reach <b>95% detection accuracy</b>, and my <b>Responsible AI</b> work at IIT Madras audits privacy across systems.',
       skills:['LLMs','RAG','Prompt Engineering','Vector DBs','Python','Agents','APIs','PyTorch'],
       project:{ name:'Prep-Mate AI', line:'An AI companion that structures interview and exam prep.', repo:'Prep-Mate-AI' },
       resume:'resume-ai.pdf' },
     cloud: { accent:'#FF9F1C', icon:'cloud', roleName:'Cloud Engineer',
-      about:'I get software running reliably: containers, pipelines, and infrastructure as code.',
+      about:'I get software running reliably: <b>containers</b>, <b>pipelines</b>, and <b>infrastructure as code</b>.',
+      me:'I have working knowledge of <b>AWS</b> (S3, EC2), <b>Terraform</b> and <b>Ansible</b>, and I ship with <b>Git/GitHub</b> and <b>Agile</b> practices. The <b>Sattvam</b> backend serves images at <b>80ms</b> per-image inference on MongoDB.',
       skills:['Docker','Kubernetes','Jenkins','AWS','Terraform','CI/CD','Nginx','Linux','Bash'],
       project:{ name:'DevOps on Kubernetes', line:'CI/CD and blue-green deploys for a healthcare workload.', repo:'devops-k8s-projects' },
       resume:'resume-cloud.pdf' }
@@ -83,7 +88,8 @@
     setFavicon(p.icon, p.accent);
     heroIco.innerHTML = ICONS[p.icon];
     heroIco.classList.remove('draw'); void heroIco.offsetWidth; heroIco.classList.add('draw');
-    $('#heroAbout').textContent = p.about;
+    $('#heroAbout').innerHTML = p.about;
+    $('#aboutMe').innerHTML = p.me;
     $('#roleName').textContent = p.roleName;
     renderMarquee(p.skills);
     $('#hpName').textContent = p.project.name;
@@ -95,6 +101,10 @@
     initMode(BG_MODE[key] || 'particles');
   };
   chips.forEach(c => c.addEventListener('click', () => setProfile(c.dataset.profile)));
+  const ORDER = Object.keys(PROFILES);
+  const nextProfile = () => setProfile(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
+  heroIco.addEventListener('click', nextProfile);
+  heroIco.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextProfile(); } });
 
   
   const VIEWS = ['home', 'experience', 'projects', 'skills', 'contact'];
@@ -116,21 +126,21 @@
   const USER = 'adityastyn';
   const PROJECTS = [
     { name:'Privacy Budget Visualizer', repo:'Privacy-Budget-Visualizer', letter:'P', blurb:'Auditing how much privacy ML systems leak.',
-      text:'Tracks cumulative privacy loss under sequential composition across independent educational ML systems. It turns the abstract math of differential privacy into something you can see and audit.', tags:['Python','Differential Privacy','ML'] },
+      text:'Tracks <b>cumulative privacy loss</b> under <b>sequential composition</b> across independent educational ML systems. It turns the abstract math of <b>differential privacy</b> into something you can see and audit.', tags:['Python','Differential Privacy','ML'] },
     { name:'DevOps on Kubernetes', repo:'devops-k8s-projects', letter:'K', blurb:'CI/CD and blue-green deploys on Kubernetes.',
-      text:'Jenkins pipelines, Docker builds, blue-green deployments and DevSecOps gates baked into the path from commit to a Kubernetes cluster, built around a healthcare workload.', tags:['Kubernetes','Jenkins','Docker','CI/CD'] },
+      text:'<b>Jenkins pipelines</b>, <b>Docker builds</b>, <b>blue-green deployments</b> and <b>DevSecOps gates</b> baked into the path from commit to a Kubernetes cluster, built around a healthcare workload.', tags:['Kubernetes','Jenkins','Docker','CI/CD'] },
     { name:'ShopEase', repo:'ShopEase', letter:'S', blurb:'A store that redeploys itself on every push.',
-      text:'Cloud-native e-commerce app with automated delivery: AWS infrastructure, Git-driven Jenkins builds and zero-downtime Nginx blue-green rollouts.', tags:['AWS','Docker','Nginx'] },
+      text:'<b>Cloud-native e-commerce app</b> with automated delivery: <b>AWS infrastructure</b>, <b>Git-driven Jenkins builds</b> and <b>zero-downtime</b> Nginx blue-green rollouts.', tags:['AWS','Docker','Nginx'] },
     { name:'Prep-Mate AI', repo:'Prep-Mate-AI', letter:'A', blurb:'An AI companion for interview & exam prep.',
-      text:'An AI-powered study companion that helps structure and pace interview and exam preparation.', tags:['AI','Python'] },
+      text:'An <b>AI-powered study companion</b> that helps structure and pace interview and exam preparation.', tags:['AI','Python'] },
     { name:'Sattvam Android', repo:'Sattvam-Android', letter:'S', blurb:'Android assistant for construction-waste.',
-      text:'A native Android app, written in Kotlin, for managing and tracking construction-waste on site.', tags:['Kotlin','Android'] },
+      text:'A <b>native Android app</b>, written in <b>Kotlin</b>, for managing and tracking <b>construction-waste on site</b>.', tags:['Kotlin','Android'] },
     { name:'OpsLens', repo:'OpsLens', letter:'O', blurb:'Observability for systems and pipelines.',
-      text:'Tooling to observe and reason about the health of systems and delivery pipelines.', tags:['Python','DevOps'] },
+      text:'Tooling to observe and reason about the <b>health of systems</b> and delivery pipelines.', tags:['Python','DevOps'] },
     { name:'RaktShak', repo:'RaktShak', letter:'R', blurb:'Blood-bank management system.',
-      text:'A management system linking blood donors, stock and requests in one place.', tags:['Python','DBMS'] },
+      text:'A management system linking <b>blood donors</b>, stock and requests in one place.', tags:['Python','DBMS'] },
     { name:'MemoraAR', repo:'MemoraAR', letter:'M', blurb:'An augmented-reality memory experiment.',
-      text:'An experiment in memory and recall using augmented reality.', tags:['Python','AR'] }
+      text:'An experiment in memory and recall using <b>augmented reality</b>.', tags:['Python','AR'] }
   ];
   const ghIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.4 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.7-.3-4.6-1.4-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-1.9 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2Z"/></svg>`;
 
@@ -153,22 +163,44 @@
   };
 
   
+  const EXP = [
+    { letter:'IIT', role:'WSAI Intern', org:'IIT Madras, Wadhwani School of Data Science and AI, Centre for Responsible AI', when:'Jun 2026 - Jul 2026',
+      sum:'<b>Differential privacy auditor</b> across <b>3 institutional pipelines</b>, with a Streamlit dashboard.',
+      pts:['Built a cross-system <b>Differential Privacy auditor</b> across <b>3 institutional pipelines</b> to support responsible and compliant use of AI, identifying <b>8 composition violations</b> in a stress-test cohort.',
+           'Benchmarked <b>diffprivlib</b>, <b>OpenDP</b>, and <b>PyDP</b> implementations, surfacing a <b>7x utility-error divergence</b> and resolving core correctness issues.',
+           'Delivered a <b>Streamlit dashboard</b> that turns audit data into actionable insights, showing single-system tracking misses <b>60%</b> of cross-departmental breaches.'] },
+    { letter:'NIT', role:'Deep Learning Intern', org:'NIT Delhi, DAVISE Lab', when:'Jul 2025 - Aug 2025',
+      sum:'<b>Deep-learning</b> forecasting on EV telemetry from <b>2,700+</b> charging stations at <b>94.5% R2</b>.',
+      pts:['Developed <b>deep-learning regression models</b> on EV telemetry from <b>2,700+ charging stations</b>, reaching <b>94.5% R2</b> on discharge-time forecasting.',
+           'Integrated external <b>RESTful APIs</b> and proprietary traffic data through a custom routing layer to serve real-time predictive insights.',
+           'Built an automated <b>geospatial clustering pipeline</b> to optimize charging station allocation in high-demand urban zones.'] }
+  ];
+  const renderExperience = () => {
+    $('#expList').innerHTML = EXP.map((e, i) =>
+      `<button type="button" class="exp-card exp-btn" data-i="${i}"><span class="exp-main"><h3>${e.role}</h3><span class="exp-org">${e.org}</span><span class="exp-sum">${e.sum}</span><span class="exp-more">View details</span></span><span class="exp-side"><span class="exp-when">${e.when}</span></span></button>`).join('');
+    $$('#expList .exp-btn').forEach(el => el.addEventListener('click', () => {
+      const e = EXP[+el.dataset.i];
+      openModal({ kick:e.when, letter:e.letter, title:e.role,
+        text:`<p class="m-org">${e.org}</p><ul class="exp-list">${e.pts.map(x => `<li>${x}</li>`).join('')}</ul>`, tags:[], actions:[] });
+    }));
+  };
+
   const SKILLS = {
-    'Languages': ['Python','JavaScript','Kotlin','C / C++','SQL','Bash'],
-    'ML & AI': ['PyTorch','scikit-learn','NumPy / Pandas','Differential Privacy','LLMs / RAG','Prompt Engineering'],
-    'Cloud & DevOps': ['Docker','Kubernetes','Jenkins','AWS','Terraform','CI/CD','Nginx'],
-    'Web & Mobile': ['React','Node.js','REST APIs','Android','HTML / CSS','Git']
+    'Languages': ['Python','C / C++','SQL','Java','JavaScript','HTML / CSS'],
+    'AI and ML': ['PyTorch','TensorFlow','Scikit-learn','YOLOv8','LLM integration (Llama)','Computer Vision','Differential Privacy','Responsible AI'],
+    'Frameworks': ['FastAPI','Streamlit','Android Jetpack Compose','REST API integration'],
+    'Cloud and Data': ['AWS (S3, EC2)','Terraform','Ansible','MySQL','MongoDB','Firebase'],
+    'Practices': ['Git / GitHub','Agile / Scrum','Kanban']
   };
   const renderSkills = () => {
     $('#skCols').innerHTML = Object.entries(SKILLS).map(([k, v]) =>
-      `<div class="sk-cat"><h4>${k}</h4><ul>${v.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('');
+      `<div class="sk-cat"><div class="sk-h"><h4>${k}</h4><span>${v.length}</span></div><div class="sk-chips">${v.map(s => `<span class="tk">${s}</span>`).join('')}</div></div>`).join('');
   };
 
-  
   const modal = $('#modal');
   const openModal = ({ kick, letter, title, text, tags = [], actions = [] }) => {
     $('#mMedia').innerHTML = `<span>${letter || ''}</span>`;
-    $('#mKick').textContent = kick || ''; $('#mTitle').textContent = title || ''; $('#mText').textContent = text || '';
+    $('#mKick').textContent = kick || ''; $('#mTitle').textContent = title || ''; $('#mText').innerHTML = text || '';
     $('#mTags').innerHTML = tags.map(t => `<span class="ptag">${t}</span>`).join('');
     $('#mActions').innerHTML = actions.map(a =>
       `<a class="${a.primary ? 'm-primary' : 'm-ghost'}" href="${a.href}" ${a.edit ? `data-edit="${a.edit}"` : ''} target="_blank" rel="noopener">${a.icon || ''}${a.label}</a>`).join('');
@@ -179,13 +211,33 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
   
-  $('#cform').addEventListener('submit', (e) => {
-    e.preventDefault(); const f = e.target;
-    if (!f.checkValidity()) { f.reportValidity(); return; }
-    const subj = encodeURIComponent('Portfolio message from ' + f.name.value);
-    const body = encodeURIComponent(f.message.value + '\n\n' + f.name.value + ' (' + f.email.value + ')');
-    location.href = `mailto:adityasatyanarayanan@gmail.com?subject=${subj}&body=${body}`;
+  const cform = $('#cform'), fstatus = $('#fstatus'), sendBtn = $('#sendBtn');
+  cform.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!cform.checkValidity()) { cform.reportValidity(); return; }
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; fstatus.className = 'fstatus'; fstatus.textContent = '';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/adityasatyanarayanan@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: cform.name.value, email: cform.email.value, message: cform.message.value, _subject: 'Portfolio message from ' + cform.name.value, _replyto: cform.email.value, _captcha: 'false', _template: 'table' })
+      });
+      const d = await r.json();
+      if (!r.ok || String(d.success) !== 'true') throw new Error('send failed');
+      cform.reset(); fstatus.className = 'fstatus ok'; fstatus.textContent = 'Message sent. Thank you, I will reply soon.';
+    } catch (err) {
+      fstatus.className = 'fstatus err'; fstatus.textContent = 'Could not send right now. Please copy my email above and write to me directly.';
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Send message';
   });
+  const copyText = async (txt) => {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (err) { const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  };
+  $$('[data-copy]').forEach(el => el.addEventListener('click', async () => {
+    await copyText(el.dataset.copy);
+    const btn = el.closest('.crow').querySelector('.copy');
+    btn.classList.add('done'); setTimeout(() => btn.classList.remove('done'), 1600);
+  }));
 
   
   if (fine && !reduce) {
@@ -280,7 +332,7 @@
 
   
   setTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark'));
-  renderProjects(); renderSkills();
+  renderProjects(); renderExperience(); renderSkills();
   resize();
   setProfile(localStorage.getItem('profile') || 'common');
   setView(routeHash());
