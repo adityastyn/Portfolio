@@ -1,9 +1,316 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Index — Adi</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><main>
-<p class="kicker">Software developer / Chennai / Class of 2027</p>
-<h1>Building <i>intelligent</i>,<br>private, reliable systems.</h1>
-<p class="lede">I'm Adi, a computer science student working on machine learning, responsible AI and full-stack products. Replace this paragraph with one sentence naming your strongest result.</p>
-<div class="meta-row" id="stats"><div><b>–</b>Public repositories</div><div><b>–</b>Stars earned</div><div><b>–</b>Followers</div><div><b>9.3</b>CGPA, B.Tech CSE</div></div>
-<div class="sec"><span>Selected work</span><a href="projects.html">All projects →</a></div>
-<div id="repos" data-limit="3"></div>
-</main><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aditya Satyanarayanan</title>
+<meta name="description" content="Aditya Satyanarayanan — computer-science undergrad building machine-learning systems and the infrastructure that ships them." />
+<meta name="theme-color" content="#0e1217" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230e1217'/%3E%3Cg fill='none' stroke='%230392fa' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M41 33 26 50 41 67'/%3E%3Cpath d='M59 33 74 50 59 67'/%3E%3Cpath d='M55 29 45 71'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6"/><path d="M16 6l5 6-5 6"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11v5c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-5"/><path d="M22 9v5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M14 4h6v6M20 4l-9 9"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 4-4 3.8-6 5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7.4 6H16.6M5 8.4V11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8.4M12 13v2.6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.3 12.4a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H5.2"/></symbol>
+  <symbol id="i-repo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M19 18v3H6.5A1.5 1.5 0 0 1 5 19.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9L12 3Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-dot-grid" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="19" cy="5" r="1.4"/><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="5" cy="19" r="1.4"/><circle cx="12" cy="19" r="1.4"/><circle cx="19" cy="19" r="1.4"/></symbol>
+</svg>
+
+<canvas id="bg-net" aria-hidden="true"></canvas>
+
+<div class="app">
+
+  <!-- ===== TITLE BAR ===== -->
+  <div class="titlebar">
+    <div class="tb-left">
+      <a href="#/home" class="brand" aria-label="Aditya — home">
+        <img class="logo-img logo-dark" src="logo-dark.png" alt="aditya styn" />
+        <img class="logo-img logo-light" src="logo-light.png" alt="aditya styn" />
+      </a>
+      <span class="tb-path mono">aditya-satyanarayanan / <span id="tb-file">home.md</span></span>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="ic-sun"><use href="#i-sun"/></svg>
+        <svg class="ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <div class="win-ctrls" aria-hidden="true">
+        <button class="win min" data-win="min" title="Minimize"><span></span></button>
+        <button class="win max" data-win="max" title="Maximize"><span></span></button>
+        <button class="win close" data-win="close" title="Close"><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB STRIP ===== -->
+  <nav class="tabstrip" id="tabstrip" aria-label="Sections">
+    <div class="tabs" role="tablist">
+      <a class="tab" role="tab" href="#/home"       data-route="home"><svg><use href="#i-home"/></svg><span>home</span></a>
+      <a class="tab" role="tab" href="#/about"      data-route="about"><svg><use href="#i-user"/></svg><span>about</span></a>
+      <a class="tab" role="tab" href="#/work"       data-route="work"><svg><use href="#i-code"/></svg><span>work</span></a>
+      <a class="tab" role="tab" href="#/experience" data-route="experience"><svg><use href="#i-work"/></svg><span>experience</span></a>
+      <a class="tab" role="tab" href="#/education"  data-route="education"><svg><use href="#i-cap"/></svg><span>education</span></a>
+      <a class="tab" role="tab" href="#/contact"    data-route="contact"><svg><use href="#i-mail"/></svg><span>contact</span></a>
+      <span class="tab-underline" id="tabUnderline"></span>
+    </div>
+    <a class="resume-tab" href="resume.pdf" download data-edit="resume">
+      <svg><use href="#i-download"/></svg><span>resume</span>
+    </a>
+  </nav>
+
+  <!-- ===== CONTENT ===== -->
+  <main class="content" id="content">
+
+    <!-- HOME -->
+    <section class="panel" data-route="home">
+      <div class="home">
+        <div class="home-main">
+          <p class="kicker mono"><span class="live-dot"></span>available for internships · 2027</p>
+          <h1 class="home-title">I build ML systems<br>and the pipelines<br>that <span class="hl">ship them.</span></h1>
+          <p class="home-lead">Computer-science undergrad. Lately I spend my time on privacy-preserving machine learning and the cloud plumbing — Docker, Kubernetes, CI/CD — that gets models out of a notebook and into production.</p>
+          <div class="home-actions">
+            <a href="#/work" class="btn btn-primary">See the work <svg><use href="#i-arrow"/></svg></a>
+            <a href="resume.pdf" download data-edit="resume" class="btn btn-ghost"><svg><use href="#i-download"/></svg> Resume</a>
+            <a href="#/contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+          <div class="home-social">
+            <a href="https://github.com/adityastyn" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+            <a href="mailto:adityasatyanarayanan@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+            <a href="#" data-edit="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          </div>
+        </div>
+        <div class="home-aside">
+          <div class="shell">
+            <div class="shell-bar">
+              <span class="shell-title mono">Windows PowerShell</span>
+              <div class="shell-ctrls"><i class="s-min"></i><i class="s-max"></i><i class="s-cls"></i></div>
+            </div>
+            <div class="shell-body mono" id="shellBody">
+              <div class="sl"><span class="ps">PS C:\aditya&gt;</span> whoami</div>
+              <div class="sl out">aditya — <span class="str">"turns hard problems into running software"</span></div>
+              <div class="sl"><span class="ps">PS C:\aditya&gt;</span> focus --now</div>
+              <div class="sl out">[ <span class="str">"privacy-preserving ML"</span>, <span class="str">"DevOps"</span> ]</div>
+              <div class="sl"><span class="ps">PS C:\aditya&gt;</span> <span class="caret">█</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" data-route="about">
+      <header class="phead">
+        <span class="phead-ix mono">01</span>
+        <h2>About</h2>
+      </header>
+      <div class="about">
+        <div class="about-copy">
+          <p>I got into computer science because I like taking things apart to see how they work, then putting them back together a little better. These days that mostly means <strong>machine learning</strong> — right now, how much private information a model quietly gives away — and the <strong>DevOps</strong> side of actually getting software to run reliably once it leaves my machine.</p>
+          <p>I'm comfortable across the stack: training a model, wrapping it in an API, containerising it, and wiring up the pipeline that deploys it. And when something in day-to-day life annoys me enough, it usually ends up as an Android app or a small tool I can point at the problem.</p>
+          <p class="about-note mono">// currently reading up on differential privacy &amp; blue-green deploys</p>
+        </div>
+        <aside class="about-skills">
+          <h3 class="sk-title mono">// toolkit</h3>
+          <div class="sk-group">
+            <span class="sk-label">languages</span>
+            <div class="sk-tags"><span>Python</span><span>JavaScript</span><span>Kotlin</span><span>C / C++</span><span>SQL</span><span>Bash</span></div>
+          </div>
+          <div class="sk-group">
+            <span class="sk-label">ml &amp; data</span>
+            <div class="sk-tags"><span>PyTorch</span><span>scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Differential Privacy</span></div>
+          </div>
+          <div class="sk-group">
+            <span class="sk-label">devops &amp; cloud</span>
+            <div class="sk-tags"><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>AWS</span><span>Terraform</span><span>CI/CD</span></div>
+          </div>
+          <div class="sk-group">
+            <span class="sk-label">web &amp; mobile</span>
+            <div class="sk-tags"><span>React</span><span>Node.js</span><span>REST</span><span>Android · Kotlin</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="panel" data-route="work">
+      <header class="phead">
+        <span class="phead-ix mono">02</span>
+        <h2>Work</h2>
+        <span class="phead-note mono" id="workNote"><span class="live-dot"></span>synced with github</span>
+      </header>
+
+      <div class="feature-row">
+        <article class="fcard">
+          <div class="fcard-ic"><svg><use href="#i-shield"/></svg></div>
+          <div class="fcard-body">
+            <div class="fcard-head"><h3>Privacy Budget Visualizer</h3><span class="flag mono">flagship</span></div>
+            <p>Tracks how much privacy a system spends as independent ML models compose over time — turning the abstract math of differential privacy into something you can actually see and audit.</p>
+            <div class="fcard-foot">
+              <span class="lang"><i style="background:#3572A5"></i>Python</span>
+              <a class="repo-link" href="https://github.com/adityastyn/Privacy-Budget-Visualizer" target="_blank" rel="noopener">source <svg><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="fcard">
+          <div class="fcard-ic"><svg><use href="#i-pipe"/></svg></div>
+          <div class="fcard-body">
+            <div class="fcard-head"><h3>DevOps on Kubernetes</h3></div>
+            <p>A full CI/CD setup for a healthcare workload — Jenkins pipelines, Docker builds, blue-green releases and security gates baked into the path from commit to cluster.</p>
+            <div class="fcard-foot">
+              <span class="lang"><i style="background:#844FBA"></i>K8s · Jenkins</span>
+              <a class="repo-link" href="https://github.com/adityastyn/devops-k8s-projects" target="_blank" rel="noopener">source <svg><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="fcard">
+          <div class="fcard-ic"><svg><use href="#i-cart"/></svg></div>
+          <div class="fcard-body">
+            <div class="fcard-head"><h3>ShopEase</h3></div>
+            <p>A cloud-hosted e-commerce app that deploys itself — AWS infrastructure, Jenkins + Docker builds and zero-downtime Nginx blue-green rollouts on every push.</p>
+            <div class="fcard-foot">
+              <span class="lang"><i style="background:#f1e05a"></i>AWS · Docker</span>
+              <a class="repo-link" href="https://github.com/adityastyn/ShopEase" target="_blank" rel="noopener">source <svg><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="more-title mono">// more from the terminal</h3>
+      <div class="repo-grid" id="repoGrid">
+        <div class="repo-loading mono" id="repoLoading">fetching repositories…</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="panel" data-route="experience">
+      <header class="phead">
+        <span class="phead-ix mono">03</span>
+        <h2>Experience</h2>
+      </header>
+      <div class="timeline" id="timeline">
+        <article class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-top"><h3>Role title <span class="tl-at">· Company</span></h3><span class="tl-date mono">2025</span></div>
+            <p>One or two lines on what you owned and what shipped — a metric or a concrete outcome lands best here. Swap this entry for your real internship.</p>
+            <div class="tl-tags"><span>Python</span><span>Docker</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-top"><h3>Role title <span class="tl-at">· Company</span></h3><span class="tl-date mono">2024</span></div>
+            <p>A second internship or a meaningful open-source / research stint. Keep each to a couple of lines so recruiters can skim it fast.</p>
+            <div class="tl-tags"><span>ML</span><span>CI/CD</span></div>
+          </div>
+        </article>
+        <p class="edit-hint mono">// replace these two with your real internships — same shape, your words</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="panel" data-route="education">
+      <header class="phead">
+        <span class="phead-ix mono">04</span>
+        <h2>Education</h2>
+      </header>
+      <div class="edu">
+        <article class="edu-card">
+          <div class="edu-ic"><svg><use href="#i-cap"/></svg></div>
+          <div class="edu-main">
+            <div class="edu-head">
+              <h3>B.Tech, Computer Science &amp; Engineering</h3>
+              <span class="edu-date mono">2023 — 2027</span>
+            </div>
+            <p class="edu-school mono" data-edit="school">// Your University — add the name here</p>
+            <div class="edu-stats">
+              <div class="estat"><span class="estat-v">9.35</span><span class="estat-k mono">CGPA / 10</span></div>
+              <div class="estat"><span class="estat-v">2027</span><span class="estat-k mono">graduating</span></div>
+            </div>
+            <div class="edu-course">
+              <span class="sk-label">coursework</span>
+              <div class="sk-tags"><span>Data Structures &amp; Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span><span>Machine Learning</span><span>DAA</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" data-route="contact">
+      <header class="phead">
+        <span class="phead-ix mono">05</span>
+        <h2>Contact</h2>
+      </header>
+      <div class="contact">
+        <div class="contact-left">
+          <p class="contact-lead">Got an internship, a project, or just a good problem to talk through? I read everything that lands in my inbox.</p>
+          <div class="cmethods">
+            <a class="cmethod" href="mailto:adityasatyanarayanan@gmail.com">
+              <span class="cm-ic"><svg><use href="#i-mail"/></svg></span>
+              <span class="cm-txt"><span class="cm-k mono">email</span><span class="cm-v">adityasatyanarayanan@gmail.com</span></span>
+            </a>
+            <a class="cmethod" href="https://github.com/adityastyn" target="_blank" rel="noopener">
+              <span class="cm-ic"><svg><use href="#i-github"/></svg></span>
+              <span class="cm-txt"><span class="cm-k mono">github</span><span class="cm-v">@adityastyn</span></span>
+            </a>
+            <a class="cmethod" href="#" data-edit="linkedin" target="_blank" rel="noopener">
+              <span class="cm-ic"><svg><use href="#i-linkedin"/></svg></span>
+              <span class="cm-txt"><span class="cm-k mono">linkedin</span><span class="cm-v">add your profile link</span></span>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="fld"><label for="cf-name" class="mono">name</label><input id="cf-name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="fld"><label for="cf-mail" class="mono">email</label><input id="cf-mail" name="email" type="email" autocomplete="email" required /></div>
+          <div class="fld"><label for="cf-msg" class="mono">message</label><textarea id="cf-msg" name="message" rows="4" required></textarea></div>
+          <button type="submit" class="btn btn-primary"><svg><use href="#i-send"/></svg> Send message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== STATUS BAR ===== -->
+  <footer class="statusbar">
+    <div class="sb-left">
+      <span class="sb-item sb-branch"><svg><use href="#i-branch"/></svg> main</span>
+      <span class="sb-item mono" id="sbSection">home</span>
+    </div>
+    <div class="sb-right">
+      <span class="sb-item mono" id="sbRepos"><svg class="sb-rep"><use href="#i-repo"/></svg> — repos</span>
+      <span class="sb-item mono" id="sbClock">--:--</span>
+      <span class="sb-item mono" id="sbTheme">dark</span>
+      <span class="sb-item sb-ok mono">UTF-8</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
